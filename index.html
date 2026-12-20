@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Standard Weather | Weather Tools, Forensic &amp; Consulting Meteorology</title>
   <meta name="description" content="Standard Weather provides a suite of free weather tools and displays, and forensic and consulting meteorology services grounded in observation and objective analysis." />
-  <meta name="theme-color" content="#070914" />
+  <meta name="theme-color" content="#0b1433" />
   <link rel="canonical" href="https://standardweather.net/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://standardweather.net/" />
@@ -27,66 +27,215 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta name="color-scheme" content="dark" />
-  <link rel="stylesheet" href="css/site.css?v=20261024a" />
+  <link rel="stylesheet" href="css/site.css?v=20261220" />
   <style>
-    /* Live tiles and "Your place" (js/home.js). */
-    .live { display: grid; gap: 0.8rem; margin: 0; }
-    @media (min-width: 560px) { .live { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 860px) { .live { grid-template-columns: repeat(3, 1fr); } }
+    /* Home page, "Spectrum": ink hero with drifting radar colour, a marquee, live tiles, a rail of tool cards,
+     * a full-width map, a blue forensic band and a yellow app band. */
+    .home .site-nav { position: fixed; left: 0; right: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background 0.35s; }
+    .home .site-nav::after { opacity: 0; transition: opacity 0.35s; }
+    .home .site-nav.solid { background: rgba(11, 20, 51, 0.88); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+    .home .site-nav.solid::after { opacity: 0.9; }
+    .wrap { width: min(100% - (var(--gutter) * 2), var(--max-wide)); margin: 0 auto; }
+    .home main section { margin: 0; }
+    .home h2 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: 0.93; letter-spacing: -0.045em; max-width: 13ch; margin: 0 0 1.4rem; }
+    .home p { max-width: 44ch; }
+
+    /* Hero */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding: 8.5rem 0 3.5rem; overflow: hidden; isolation: isolate; }
+    .hero__sky { position: absolute; inset: -12%; z-index: -2; filter: blur(64px) saturate(1.15); }
+    .hero__sky span { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+    .hero__sky span:nth-child(1) { width: 50vmax; height: 32vmax; left: 38%; top: 6%; background: radial-gradient(closest-side, var(--blue), transparent); animation: sky1 24s ease-in-out infinite alternate; }
+    .hero__sky span:nth-child(2) { width: 36vmax; height: 24vmax; left: 52%; top: 18%; background: radial-gradient(closest-side, var(--teal), transparent); opacity: 0.85; animation: sky2 19s ease-in-out infinite alternate; }
+    .hero__sky span:nth-child(3) { width: 20vmax; height: 15vmax; left: 60%; top: 28%; background: radial-gradient(closest-side, var(--yellow), transparent); opacity: 0.8; animation: sky3 15s ease-in-out infinite alternate; }
+    .hero__sky span:nth-child(4) { width: 10vmax; height: 8vmax; left: 66%; top: 34%; background: radial-gradient(closest-side, var(--red), transparent); opacity: 0.9; animation: sky3 11s ease-in-out infinite alternate-reverse; }
+    @keyframes sky1 { to { transform: translate(-14vmax, 6vmax) rotate(25deg); } }
+    @keyframes sky2 { to { transform: translate(-10vmax, 8vmax) scale(1.15); } }
+    @keyframes sky3 { to { transform: translate(-12vmax, 10vmax) scale(1.3); } }
+    .hero__grain { position: absolute; inset: 0; z-index: -1; opacity: 0.16; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+    .hero h1 { margin: 0 0 2.4rem; font: 900 clamp(3.4rem, 11.2vw, 11rem)/0.86 var(--brand); letter-spacing: -0.055em; color: #fff; }
+    .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+    .hero h1 .w > span { display: inline-block; transform: translateY(105%); animation: word 1s var(--ease) forwards; }
+    @keyframes word { to { transform: none; } }
+    .hero__foot { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; flex-wrap: wrap; padding-top: 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+    .hero__foot p { margin: 0; max-width: 52ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: rgba(255, 255, 255, 0.82); }
+    .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+    .btn--line:hover { background: #fff; color: var(--ink); }
+
+    /* Marquee */
+    .marquee { background: var(--yellow); color: var(--ink); overflow: hidden; white-space: nowrap; }
+    .marquee div { display: inline-flex; align-items: center; gap: 2.4rem; padding: 1.05rem 0; font: 800 clamp(1.2rem, 2.3vw, 1.8rem) var(--brand); letter-spacing: -0.025em; animation: marquee 48s linear infinite; }
+    .marquee i { font-style: normal; font-size: 0.8em; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Right now: live tiles (js/home.js) */
+    .now { padding: clamp(5rem, 10vw, 8rem) 0; }
+    .now__head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+    .now__head h2 { margin: 0; }
+    .now__head p { margin: 0; }
+    .live { display: grid; gap: 1rem; margin: 0; }
+    @media (min-width: 620px) { .live { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .live { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .live > a, .place {
-      display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem 0.9rem; border-radius: 20px;
-      background: var(--glass); border: 1px solid var(--hairline); color: var(--text2); text-decoration: none; font-size: 0.9rem; line-height: 1.45;
-      transition: background 0.15s, border-color 0.15s, transform 0.2s;
+      display: flex; flex-direction: column; gap: 0.45rem; padding: 1.5rem 1.5rem 1.25rem; border-radius: 24px; min-height: 15rem;
+      background: var(--ink-2); border: 1px solid var(--hairline); color: var(--text2); text-decoration: none; font-size: 0.95rem; line-height: 1.45;
+      transition: background 0.3s, transform 0.45s var(--ease);
     }
-    .live > a:hover { background: var(--glass-hi); border-color: rgba(74, 209, 255, 0.3); transform: translateY(-2px); color: var(--text2); }
-    .live > a > b, .place__head b { font: 600 0.72rem/1.3 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .live > a:hover { background: var(--ink-3); transform: translateY(-5px); color: var(--text2); }
+    .live > a > b, .place__head b { font: 800 1.05rem/1.2 var(--brand); letter-spacing: -0.015em; color: var(--k, var(--yellow)); }
+    #tile-tropics { --k: var(--teal); }
+    #tile-lightning { --k: var(--yellow); }
+    #tile-models { --k: var(--c-future); }
     .live p { margin: 0; max-width: none; }
-    .live .live__big { font: 600 1.15rem/1.3 var(--brand); color: #fff; }
+    .live .live__big { font: 800 1.7rem/1.08 var(--brand); letter-spacing: -0.03em; color: #fff; margin: 0.15rem 0 0.2rem; }
     .live > a.loading p { color: var(--text3); }
-    .live__list { list-style: none; margin: 0.1rem 0 0; padding: 0; }
-    .live__list li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.22rem 0; border-top: 1px solid var(--hairline); }
+    .live__list { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+    .live__list li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.4rem 0; border-top: 1px solid var(--hairline); }
     .live__list li b { color: #fff; font-weight: 600; }
     .live__list span { white-space: nowrap; color: var(--text); font-variant-numeric: tabular-nums; }
-    .live__age { margin-top: auto; padding-top: 0.3rem; font-size: 0.76rem; color: var(--text3); }
+    .live__age { margin-top: auto; padding-top: 0.5rem; font-size: 0.8rem; color: var(--text3); }
     .live__age--late, .live__age--stale, .live__age--down, .live .live__warn { color: var(--err); }
-    .live-status { margin: 0.9rem 0 0; font-size: 0.86rem; color: var(--text2); max-width: none; }
-    .live__dot { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.45rem; border-radius: 50%; background: #30d158; vertical-align: 0.05em; }
-    .live__dot--late { background: var(--err); }
-    .place { grid-column: 1 / -1; gap: 0.7rem; }
+    .live-status { margin: 1.2rem 0 0; font-size: 0.9rem; color: var(--text2); max-width: none !important; }
+    .live__dot { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.45rem; border-radius: 50%; background: #30d158; vertical-align: 0.05em; box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6); animation: ping 2.2s infinite; }
+    .live__dot--late { background: var(--err); animation: none; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(48, 209, 88, 0); } 100% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); } }
+    .place { grid-column: 1 / -1; gap: 0.9rem; min-height: 0; background: var(--paper); color: #3a4366; border: 0; }
     .place__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    .place__name { font: 600 1.15rem/1.3 var(--brand); color: #fff; }
-    .linkish { all: unset; cursor: pointer; color: var(--accent); font-size: 0.85rem; }
+    .place__head b { color: var(--ink); font-size: 1.4rem; letter-spacing: -0.03em; }
+    .place__name { font: 800 1.4rem/1.2 var(--brand); letter-spacing: -0.03em; color: var(--ink); }
+    .linkish { all: unset; cursor: pointer; color: var(--blue); font-size: 0.9rem; font-weight: 600; }
     .linkish:hover { text-decoration: underline; }
-    .linkish:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .place form { display: grid; gap: 0.6rem; }
+    .linkish:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .place form { display: grid; gap: 0.6rem; max-width: none; }
     .place [hidden] { display: none !important; }
-    @media (min-width: 560px) { .place form { grid-template-columns: 1fr auto auto; align-items: center; } }
-    .place form button { min-height: 46px; }
-    .place__msg { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--err); max-width: none; }
-    .place__periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    @media (min-width: 620px) { .place form { grid-template-columns: 1fr auto auto; align-items: center; } }
+    .place input { background: #fff; color: var(--ink); border: 2px solid rgba(11, 20, 51, 0.14); }
+    .place input::placeholder { color: rgba(11, 20, 51, 0.45); }
+    .place input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 79, 216, 0.2); }
+    .place form button { min-height: 50px; }
+    .place form button:not(.btn--secondary) { background: var(--ink); color: #fff; }
+    .place form button:not(.btn--secondary):hover { background: var(--blue); }
+    .place .btn--secondary { color: var(--ink); border-color: var(--ink); min-height: 50px; }
+    .place .btn--secondary:hover { background: var(--ink); color: #fff; }
+    .place__msg { margin: 0; min-height: 1.2em; font-size: 0.88rem; color: var(--red); max-width: none; }
+    .place__periods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .place__periods div { display: flex; flex-direction: column; gap: 0.1rem; }
-    .place__periods small { color: var(--text3); font-size: 0.75rem; }
-    .place__periods b { font: 600 1.3rem/1.2 var(--brand); color: #fff; }
-    .place__periods span { font-size: 0.82rem; }
+    .place__periods small { color: #5a6385; font-size: 0.8rem; }
+    .place__periods b { font: 900 2rem/1.05 var(--brand); letter-spacing: -0.04em; color: var(--ink); }
+    .place__periods span { font-size: 0.86rem; }
     .place__alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .place__alerts li { padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(255, 159, 67, 0.15); color: #ffc58a; font-size: 0.84rem; }
-    .place__alerts small { margin-left: 0.4rem; color: var(--text2); }
+    .place__alerts li { padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--red); color: #fff; font-size: 0.86rem; font-weight: 600; }
+    .place__alerts small { margin-left: 0.4rem; color: rgba(255, 255, 255, 0.85); font-weight: 400; }
     .place__none, .place__wx p { margin: 0; max-width: none; }
-    .place__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.88rem; }
+    .place__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.92rem; }
+    .place__links a { color: var(--blue); font-weight: 600; text-decoration: none; }
     .place__links a::after { content: " →"; }
+
+    /* Tools rail on paper */
+    .tools-band { background: var(--paper); color: var(--ink); padding: clamp(5rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 6rem); border-radius: 40px 40px 0 0; }
+    .tools-band h2 { color: var(--ink); }
+    .tools-band p { color: #3a4366; font-size: 1.15rem; margin: 0; }
+    .rail__head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+    .rail__btns { display: flex; gap: 0.6rem; }
+    .rail__btns button { width: 54px; height: 54px; min-height: 0; padding: 0; border-radius: 50%; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); font-size: 1.2rem; }
+    .rail__btns button:hover { background: var(--ink); color: #fff; transform: none; }
+    .rail__btns button:focus-visible { outline-color: var(--blue); }
+    .rail { display: flex; gap: 1.25rem; margin: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      padding: 0.5rem max(var(--gutter), calc((100vw - 77.5rem) / 2)) 2rem; scroll-padding-inline: max(var(--gutter), calc((100vw - 77.5rem) / 2)); }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+    .rail li { flex: 0 0 min(82vw, 27rem); scroll-snap-align: start; min-width: 0; }
+    .card { --c: var(--ink); --fg: #fff; display: flex; flex-direction: column; height: 100%; min-height: 34rem; border-radius: 30px; overflow: hidden; background: var(--c); color: var(--fg); text-decoration: none; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+    .card:hover { color: var(--fg); transform: translateY(-8px) rotate(-0.6deg); box-shadow: 0 30px 50px -24px rgba(11, 20, 51, 0.55); }
+    .card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .card__tx { padding: 1.8rem 1.8rem 1.4rem; }
+    .card small { font: 700 0.95rem var(--brand); opacity: 0.78; }
+    .card h3 { margin: 0.55rem 0 0.75rem; font: 800 clamp(1.9rem, 3vw, 2.4rem)/1 var(--brand); letter-spacing: -0.035em; color: inherit; }
+    .card p { margin: 0; opacity: 0.86; font-size: 1rem; color: inherit !important; }
+    .card__img { margin: auto 1.1rem 1.1rem; height: 16rem; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28); }
+    .card__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+    .card:hover .card__img img { transform: scale(1.06); }
+    .card--forensic { --c: var(--red); }
+    .card--now { --c: var(--ink); }
+    .card--future { --c: var(--blue); }
+    .card--farm { --c: var(--green); --fg: var(--ink); }
+    .card--tropical { --c: var(--teal); --fg: var(--ink); }
+    .card--aviation { --c: #1d2a6b; }
+    .tools-band .soft-link { margin: 0.5rem 0 0; font-size: 1rem; }
+    .tools-band .soft-link a { color: var(--blue); }
+
+    /* Full-width map */
+    .continent { position: relative; height: 82vh; min-height: 30rem; overflow: hidden; background: var(--ink); }
+    .continent img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; will-change: transform; }
+    .continent::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 20, 51, 0) 40%, rgba(11, 20, 51, 0.85)); }
+    .continent .wrap { position: absolute; left: 0; right: 0; bottom: clamp(2rem, 5vw, 3.5rem); z-index: 1; }
+    .continent h2 { margin: 0 0 0.8rem; text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5); }
+    .continent p { margin: 0; color: rgba(255, 255, 255, 0.85); }
+
+    /* Forensic band */
+    .forensic { background: var(--blue); padding: clamp(5rem, 10vw, 8rem) 0; border-radius: 40px 40px 0 0; margin-top: -40px !important; position: relative; z-index: 1; }
+    .forensic h2 { max-width: 15ch; }
+    .forensic .lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: rgba(255, 255, 255, 0.88); max-width: 52ch; margin: 0 0 3.5rem; }
+    .forensic__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+    @media (max-width: 860px) { .forensic__grid { grid-template-columns: 1fr; } }
+    .replay { position: relative; margin: 0; border-radius: 28px; overflow: hidden; background: var(--ink); min-height: 22rem; }
+    .replay img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .replay figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: rgba(11, 20, 51, 0.85); font-size: 0.85rem; color: #fff; }
+    .forensic .steps { grid-template-columns: 1fr; gap: 0.75rem; }
+    .forensic .steps li { background: rgba(255, 255, 255, 0.1); border: 0; border-radius: 24px; padding: 1.3rem 1.4rem; transition: background 0.3s; }
+    .forensic .steps li:hover { background: rgba(255, 255, 255, 0.17); }
+    .forensic .steps li strong::before { font-size: 1.6rem; margin-bottom: 0.6rem; color: var(--yellow) !important; }
+    .forensic .steps li p { color: rgba(255, 255, 255, 0.85); }
+    .cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+    @media (max-width: 860px) { .cases { grid-template-columns: 1fr 1fr; } }
+    .cases a { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.2rem; border-radius: 20px; background: rgba(11, 20, 51, 0.3); color: #fff; text-decoration: none; transition: background 0.3s, transform 0.4s var(--ease); }
+    .cases a:hover { background: var(--ink); color: #fff; transform: translateY(-3px); }
+    .cases b { font: 800 1.1rem/1.15 var(--brand); letter-spacing: -0.02em; }
+    .cases span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
+    .forensic .ctas { margin-top: 2.25rem; }
+    .forensic .intro { margin: 2.75rem 0 0; color: rgba(255, 255, 255, 0.8); font-size: 1rem; max-width: 60ch; }
+
+    /* App band */
+    .appband { background: var(--yellow); color: var(--ink); padding: clamp(4.5rem, 9vw, 7rem) 0; overflow: hidden; }
+    .appband .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; }
+    .appband h2 { color: var(--ink); }
+    .appband p { color: #2c3459; font-size: 1.2rem; margin: 0 0 2rem; }
+    .appband .btn { background: var(--ink); color: #fff; }
+    .appband .btn:hover { background: var(--blue); color: #fff; }
+    .phones { position: relative; height: 30rem; }
+    .phones img { position: absolute; width: 13.5rem; height: auto; border-radius: 2.2rem; box-shadow: 0 30px 60px rgba(11, 20, 51, 0.35); transition: transform 1.2s var(--ease); }
+    .phones img:nth-child(1) { left: 8%; top: 2.5rem; transform: rotate(-8deg); }
+    .phones img:nth-child(2) { left: 42%; top: 0; transform: rotate(6deg); }
+    .phones.in img:nth-child(1) { transform: rotate(-10deg) translateY(-12px); }
+    .phones.in img:nth-child(2) { transform: rotate(7deg) translateY(10px); }
+    @media (max-width: 800px) { .appband .wrap { grid-template-columns: 1fr; } .phones { height: 25rem; } .phones img { width: 11rem; } }
+
+    /* Closing call */
+    .closer { padding: clamp(5rem, 10vw, 7.5rem) 0 clamp(3rem, 6vw, 4rem); }
+    .closer .wrap { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+    .closer h2 { margin: 0; max-width: 12ch; }
+    .home .site-footer { text-align: left; }
+    .home .site-footer > * { width: min(100%, var(--max-wide)); margin-inline: auto !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1 .w > span { transform: none; }
+      .hero__sky span, .marquee div { animation: none; }
+    }
   </style>
   <script>
     // The contact form moved to ForensicWeather: forward old /#contact and /?request=report links there.
     if (location.hash === "#contact" || new URLSearchParams(location.search).get("request") === "report") location.replace("/ForensicWeather/" + location.search + "#contact");
+    document.documentElement.classList.add("js");
   </script>
 </head>
-<body>
-  <nav class="site-nav" aria-label="Primary">
+<body class="home">
+  <nav class="site-nav" id="nav" aria-label="Primary">
     <div class="site-nav__inner">
       <a class="site-nav__brand" href="/" title="Standard Weather home">
         <img src="assets/logo-light.png" width="32" height="32" alt="" />
@@ -104,26 +253,32 @@
     </div>
   </nav>
 
-  <div class="shell">
-    <header class="page-header">
-      <img class="logo" src="assets/logo-light.png" width="184" height="184" alt="Standard Weather Forensics &amp; Consulting" />
-      <h1>Standard Weather</h1>
-      <p class="tagline">Forensics &amp; Consulting</p>
+  <main>
+    <header class="hero">
+      <div class="hero__sky" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 id="hero-h">Every storm leaves a record.</h1>
+        <div class="hero__foot">
+          <p>Free weather tools for radar, models, the tropics, aviation and farming, and forensic meteorology when the record has to hold up.</p>
+          <div class="ctas"><a class="btn" href="#tools">See the tools</a><a class="btn btn--line" href="/ForensicWeather/">Look up a past storm</a></div>
+        </div>
+      </div>
     </header>
 
-    <main>
-      <section id="introduction" aria-labelledby="intro-h">
-        <h2 id="intro-h">Introduction</h2>
-        <p>Standard Weather provides a suite of weather tools, displays, and forensic and consulting meteorology services. Our work is grounded in observation and objective analysis so you can make informed decisions with a clear record of the facts.</p>
-      </section>
+    <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
 
-      <section id="now" aria-labelledby="now-h">
-        <h2 id="now-h">Right now</h2>
+    <section class="now" id="now" aria-labelledby="now-h">
+      <div class="wrap">
+        <div class="now__head">
+          <h2 id="now-h" class="rv">Right now.</h2>
+          <p class="rv">Straight from the feeds behind the tools. Save your place for its forecast and alerts.</p>
+        </div>
         <div class="live">
-          <a href="/TropicalWeather/" id="tile-tropics" class="loading" aria-live="polite"><b>Tropics</b><p>Loading…</p></a>
-          <a href="/NowWeather/" id="tile-lightning" class="loading" aria-live="polite"><b>Storms now</b><p>Loading…</p></a>
-          <a href="/FutureWeather/" id="tile-models" class="loading" aria-live="polite"><b>Model runs</b><p>Loading…</p></a>
-          <div class="place" id="place">
+          <a href="/TropicalWeather/" id="tile-tropics" class="loading rv" aria-live="polite"><b>Tropics</b><p>Loading…</p></a>
+          <a href="/NowWeather/" id="tile-lightning" class="loading rv" aria-live="polite"><b>Storms now</b><p>Loading…</p></a>
+          <a href="/FutureWeather/" id="tile-models" class="loading rv" aria-live="polite"><b>Model runs</b><p>Loading…</p></a>
+          <div class="place rv" id="place">
             <div class="place__head"><b>Your place</b></div>
             <form id="place-form">
               <input id="place-q" placeholder="City, ST · street address · lat, lon" aria-label="Your place" autocomplete="off" />
@@ -135,22 +290,62 @@
           </div>
         </div>
         <p class="live-status" id="live-status" aria-live="polite"></p>
-      </section>
+      </div>
+    </section>
 
-      <section id="tools" aria-labelledby="tools-h">
-        <h2 id="tools-h">Free weather tools</h2>
-        <ul class="tools">
-          <li><a href="/ForensicWeather/"><b>ForensicWeather</b><small>Archived radar, hail and rotation swaths, storm reports, warnings, lightning, case files, property profiles and certified reports.</small></a></li>
-          <li><a href="/NowWeather/"><b>NowWeather</b><small>Live radar, watches and warnings, SPC outlooks, storm reports and local forecasts.</small></a></li>
-          <li><a href="/FutureWeather/"><b>FutureWeather</b><small>Model forecast maps, point forecasts, forecast confidence and work windows.</small></a></li>
-          <li><a href="/FarmWeather/"><b>FarmWeather</b><small>Spray conditions, field work windows, growing degree days, frost dates, rainfall and drought for your fields.</small></a></li>
-          <li><a href="/TropicalWeather/"><b>TropicalWeather</b><small>Active storms, forecast cones, model tracks, recon and past storms back to 1851.</small></a></li>
-          <li><a href="/AviationWeather/"><b>AviationWeather</b><small>Flight categories, METARs, TAFs, SIGMETs, G-AIRMETs, PIREPs and winds aloft.</small></a></li>
-        </ul>
-        <p class="soft-link">Coming soon: <a href="/app/">Standard Weather for iPhone</a>, with every tool in one free app.</p>
-      </section>
-    </main>
-  </div>
+    <section class="tools-band" id="tools" aria-labelledby="tools-h">
+      <div class="wrap rail__head">
+        <div><h2 id="tools-h" class="rv">Six tools. One forecast desk.</h2><p class="rv">Each tool has its own colour and its own job, with the same map, timeline and sources underneath. All free.</p></div>
+        <div class="rail__btns"><button type="button" id="rail-prev" aria-label="Previous tool">←</button><button type="button" id="rail-next" aria-label="Next tool">→</button></div>
+      </div>
+      <ul class="rail" id="rail" tabindex="0" aria-label="Weather tools">
+        <li><a class="card card--forensic" href="/ForensicWeather/"><div class="card__tx"><small>Look back</small><h3>ForensicWeather</h3><p>Archived radar, hail and rotation swaths, storm reports, warnings, lightning, case files, property profiles and certified reports.</p></div><div class="card__img"><img src="assets/home/forensic.webp" alt="" loading="lazy" width="1024" height="744" /></div></a></li>
+        <li><a class="card card--now" href="/NowWeather/"><div class="card__tx"><small>Right now</small><h3>NowWeather</h3><p>Live radar, watches and warnings, SPC outlooks, storm reports and local forecasts.</p></div><div class="card__img"><img src="assets/home/now.webp" alt="" loading="lazy" width="960" height="761" /></div></a></li>
+        <li><a class="card card--future" href="/FutureWeather/"><div class="card__tx"><small>Look ahead</small><h3>FutureWeather</h3><p>Model forecast maps, point forecasts, forecast confidence and work windows.</p></div><div class="card__img"><img src="assets/home/future.webp" alt="" loading="lazy" width="960" height="763" /></div></a></li>
+        <li><a class="card card--farm" href="/FarmWeather/"><div class="card__tx"><small>In the field</small><h3>FarmWeather</h3><p>Spray conditions, field work windows, growing degree days, frost dates, rainfall and drought for your fields.</p></div><div class="card__img"><img src="assets/home/farm.webp" alt="" loading="lazy" width="960" height="711" /></div></a></li>
+        <li><a class="card card--tropical" href="/TropicalWeather/"><div class="card__tx"><small>The tropics</small><h3>TropicalWeather</h3><p>Active storms, forecast cones, model tracks, recon and past storms back to 1851.</p></div><div class="card__img"><img src="assets/home/tropical.webp" alt="" loading="lazy" width="960" height="775" /></div></a></li>
+        <li><a class="card card--aviation" href="/AviationWeather/"><div class="card__tx"><small>Up high</small><h3>AviationWeather</h3><p>Flight categories, METARs, TAFs, SIGMETs, G-AIRMETs, PIREPs and winds aloft.</p></div><div class="card__img"><img src="assets/home/aviation.webp" alt="" loading="lazy" width="960" height="775" /></div></a></li>
+      </ul>
+    </section>
+
+    <section class="continent" aria-labelledby="continent-h">
+      <img id="continent-img" src="assets/home/continent.webp" alt="FutureWeather surface map of North America with station plots and precipitation" loading="lazy" />
+      <div class="wrap"><h2 id="continent-h">The whole continent, every run.</h2><p>GFS, ECMWF and HRRR, drawn straight from NOAA's own data.</p></div>
+    </section>
+
+    <section class="forensic" id="forensic" aria-labelledby="forensic-h">
+      <div class="wrap">
+        <h2 id="forensic-h" class="rv">When it matters what really happened.</h2>
+        <p class="lead rv">Forensic and consulting meteorology grounded in observation and objective analysis, so you can make informed decisions with a clear record of the facts.</p>
+        <div class="forensic__grid">
+          <figure class="replay rv"><img src="assets/home/forensic.webp" alt="Radar replay of the Mayfield, Kentucky tornado with storm reports along its track" loading="lazy" /><figcaption>Mayfield, KY · 11 Dec 2021 radar replay</figcaption></figure>
+          <ol class="steps">
+            <li class="rv"><strong>Look it up free</strong><p>Enter a place and date. See archived radar, hail and rotation swaths, reports and warnings for that moment.</p></li>
+            <li class="rv"><strong>Request a certified report</strong><p>A meteorologist reviews the record and documents what most likely happened, in a report you can rely on.</p></li>
+            <li class="rv"><strong>Plan with it</strong><p>Consulting turns the statistics into a clear picture of risk for your project or property.</p></li>
+          </ol>
+        </div>
+        <div class="cases">
+          <a class="rv" href="/ForensicWeather/?loc=36.7417,-88.6367&amp;date=2021-12-11&amp;time=0330"><b>Mayfield, KY</b><span>Tornado · Dec 2021</span></a>
+          <a class="rv" href="/ForensicWeather/?loc=26.6406,-81.8723&amp;date=2022-09-28&amp;time=2000&amp;through=2022-09-30"><b>Hurricane Ian</b><span>Southwest Florida · Sep 2022</span></a>
+          <a class="rv" href="/ForensicWeather/?loc=32.9065,-90.8782&amp;date=2023-03-25&amp;time=0100"><b>Rolling Fork, MS</b><span>Tornado · Mar 2023</span></a>
+          <a class="rv" href="/ForensicWeather/?loc=41.3053,-94.4613&amp;date=2024-05-21&amp;time=2040"><b>Greenfield, IA</b><span>Tornado · May 2024</span></a>
+        </div>
+        <div class="ctas"><a class="btn" href="/ForensicWeather/#contact">Request a certified report</a><a class="btn btn--line" href="/events.html">All notable events</a></div>
+      </div>
+    </section>
+
+    <section class="appband" id="app" aria-labelledby="app-h">
+      <div class="wrap">
+        <div><h2 id="app-h" class="rv">Every tool in your pocket.</h2><p class="rv">Standard Weather for iPhone is coming soon, with every tool in one free app.</p><a class="btn" href="/app/">See the app</a></div>
+        <div class="phones" id="phones" aria-hidden="true"><img src="app/img/phone-now.webp" alt="" loading="lazy" /><img src="app/img/phone-tropical.webp" alt="" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section class="closer" aria-labelledby="closer-h">
+      <div class="wrap"><h2 id="closer-h" class="rv">Ask the weather a question.</h2><div class="ctas"><a class="btn" href="/ForensicWeather/">Open ForensicWeather</a><a class="btn btn--line" href="/about.html">About Standard Weather</a></div></div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <p>&copy; 2026 Standard Weather Forensics &amp; Consulting</p>
@@ -159,5 +354,34 @@
   <script src="js/geocode.js"></script>
   <script src="js/feeds.js?v=1"></script>
   <script src="js/home.js?v=1"></script>
+  <script>
+  {
+    // Headline rises in word by word.
+    const h = document.getElementById("hero-h"); let d = 0.05;
+    h.innerHTML = h.textContent.split(" ").map((w) => `<span class="w"><span style="animation-delay:${(d += 0.09).toFixed(2)}s">${w}</span></span>`).join(" ");
+    // Marquee: what the tools cover.
+    const items = ["Live radar", "Hail swaths", "Rotation tracks", "SPC outlooks", "GFS · ECMWF · HRRR", "Hurricane tracks since 1851", "Recon", "METARs and TAFs", "Winds aloft", "Spray windows", "Frost dates", "Drought"];
+    document.getElementById("marquee").innerHTML = [...items, ...items].map((x) => `<span>${x}</span>`).join("<i>✦</i>") + "<i>✦</i>";
+    // Tool rail buttons and arrow keys.
+    const rail = document.getElementById("rail");
+    const by = (n) => rail.scrollBy({ left: n * (rail.querySelector("li").offsetWidth + 20), behavior: "smooth" });
+    document.getElementById("rail-prev").addEventListener("click", () => by(-1));
+    document.getElementById("rail-next").addEventListener("click", () => by(1));
+    rail.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); by(1); } if (e.key === "ArrowLeft") { e.preventDefault(); by(-1); } });
+    // Reveal on scroll.
+    const reveal = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".rv, #phones").forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; reveal.observe(el); });
+    // Nav turns solid past the hero; the map drifts slower than the page.
+    const nav = document.getElementById("nav"), img = document.getElementById("continent-img");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const onScroll = () => {
+      nav.classList.toggle("solid", scrollY > 40);
+      if (still) return;
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) img.style.transform = `translateY(${((r.top / innerHeight) * -12).toFixed(2)}%)`;
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+  </script>
 </body>
 </html>

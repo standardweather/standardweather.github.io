@@ -6,7 +6,7 @@
   <title>ForensicWeather: Forensic Meteorology &amp; Weather Expert Witness | Standard Weather</title>
   <meta name="description" content="Forensic meteorology and weather expert witness support from Standard Weather: certified weather reports, plus free archived NOAA radar, hail swaths, storm reports, warnings, lightning and observations for any place and time." />
   <meta name="keywords" content="forensic meteorologist, weather expert witness, forensic meteorology, weather forensics, hail damage weather analysis, wind vs water claim, historical radar" />
-  <meta name="theme-color" content="#070914" />
+  <meta name="theme-color" content="#0b1433" />
   <link rel="canonical" href="https://standardweather.net/ForensicWeather/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://standardweather.net/ForensicWeather/" />
@@ -36,21 +36,23 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta name="color-scheme" content="dark" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/css/site.css?v=20261024a" />
-  <link rel="stylesheet" href="/css/console.css?v=2" />
+  <link rel="stylesheet" href="/css/site.css?v=20261220" />
+  <link rel="stylesheet" href="/css/console.css?v=3" />
   <style>
+    :root { --tool: var(--c-forensic); }
     /* ForensicWeather: the pitch, then the lookup console at a fixed height, then services and the contact form. */
-    .fw-top { padding-bottom: 0; }
-    .fw-top .page-header { padding-bottom: 1.25rem; }
-    .fw-top .lede { margin: 0 auto 1.6rem; text-align: center; }
+    .fw-top { padding-bottom: 0; width: min(100% - (var(--gutter) * 2), 84rem); }
+    .fw-top .page-header { padding-bottom: 1.25rem; border: 0; margin-bottom: 0; }
+    .fw-top .lede { margin: 0 0 1.6rem; font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 46ch; }
+    .fw-top .fw-look p { max-width: 60rem; }
     .fw-look { margin: 0 0 1.4rem; }
-    .fw-look p { margin: 0; max-width: none; padding: 0.9rem 1.1rem; border: 1px solid rgba(74, 209, 255, 0.3); border-radius: 16px; background: rgba(74, 209, 255, 0.06); font-size: 0.95rem; color: var(--text); }
+    .fw-look p { margin: 0; max-width: none; padding: 0.9rem 1.1rem; border: 1px solid rgba(79, 193, 198, 0.3); border-radius: 16px; background: rgba(79, 193, 198, 0.06); font-size: 0.95rem; color: var(--text); }
     .fw-look a { font-weight: 600; }
     .fw-console { width: min(100% - (var(--gutter) * 2), 84rem); margin: 0 auto clamp(2.25rem, 5vw, 3.25rem); scroll-margin-top: 4.5rem; }
     .fw-console .app { border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
@@ -66,7 +68,7 @@
     .report .t span { font: 0.74rem var(--mono); color: var(--text3); white-space: nowrap; }
     .report .m { font-size: 0.78rem; color: var(--text2); }
     .report .c { font-size: 0.76rem; color: var(--text3); margin-top: 0.2rem; line-height: 1.45; }
-    .report.sel { background: rgba(74, 209, 255, 0.07); box-shadow: inset 3px 0 0 var(--accent); }
+    .report.sel { background: rgba(79, 193, 198, 0.07); box-shadow: inset 3px 0 0 var(--accent); }
     .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding: 0.35rem 0; border-top: 1px solid var(--rule); font-size: 0.82rem; }
     .stat:first-of-type { border-top: 0; }
     .stat b { font: 500 1rem var(--mono); color: #fff; white-space: nowrap; }
@@ -93,7 +95,7 @@
     .actions .cta:hover { text-decoration: none; filter: brightness(1.1); }
     table.t tr.go { cursor: pointer; }
     table.t tr.go:hover { background: rgba(255, 255, 255, 0.04); }
-    .verdict { margin: 0.5rem 0 0.4rem; padding: 0.1rem 0.7rem 0.5rem; border-left: 3px solid var(--accent); background: rgba(74, 209, 255, 0.05); }
+    .verdict { margin: 0.5rem 0 0.4rem; padding: 0.1rem 0.7rem 0.5rem; border-left: 3px solid var(--accent); background: rgba(79, 193, 198, 0.05); }
     .verdict .note b { color: #fff; }
     .scrub .replay-btn { min-width: 0; padding: 0.1rem 0.5rem; border: 1px solid var(--rule); border-radius: 5px; font: 0.74rem var(--mono); color: var(--accent); white-space: nowrap; }
     .scrub .replay-btn[aria-pressed="true"] { background: var(--accent); color: #060818; }
@@ -157,7 +159,7 @@
 
   <div class="shell fw-top">
     <header class="page-header">
-      <h1>ForensicWeather</h1>
+      <h1><span>Forensic</span>Weather</h1>
       <p class="tagline">Forensic &amp; consulting meteorology</p>
     </header>
 

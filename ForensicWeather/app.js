@@ -608,7 +608,7 @@
     const W = 336, H = 120, L0 = 26, B0 = 18, T0 = 6, R0 = 4;
     const x = (t) => L0 + ((t - t0) / Math.max(1, t1 - t0)) * (W - L0 - R0);
     const y = (v) => T0 + (1 - v / hi) * (H - T0 - B0);
-    const mono = 'font-family="IBM Plex Mono, monospace" font-size="9.5" fill="rgba(255,255,255,.42)"';
+    const mono = 'font-family="Red Hat Mono, monospace" font-size="9.5" fill="rgba(255,255,255,.42)"';
     let svg = "";
     for (let v = 0; v <= hi; v += hi > 60 ? 20 : 10) svg += `<line x1="${L0}" x2="${W - R0}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${L0 - 5}" y="${y(v) + 3}" text-anchor="end" ${mono}>${v}</text>`;
     const days = (t1 - t0) / 86_400_000;
@@ -637,7 +637,7 @@
         <div class="counts"><div>${s.peak ? Math.round(s.peak.g) : "—"}<small>Peak wind, mph${s.peak ? ` · ${hhmmZ(isoMin(s.peak.t))}` : ""}</small></div><div>${s.precip != null ? s.precip.toFixed(2) : "—"}<small>Rain, in (day)</small></div></div>
         ${windChart(s, ev)}
         <table class="t" style="margin-top:.5rem"><thead><tr><th>UTC</th><th>Wind</th><th>Gust</th><th>Temp / dew</th><th>Rain</th></tr></thead><tbody>
-          ${near.map((o) => `<tr${Math.abs(o.t - ev) < 1800e3 ? ' style="background:rgba(74,209,255,.07)"' : ""}><td>${hhmmZ(isoMin(o.t))}</td><td>${o.wdir != null ? `${String(Math.round(o.wdir)).padStart(3, "0")}° ` : ""}${fmt(o.wspd)}</td><td>${fmt(o.gust)}</td><td>${fmt(o.temp)}° / ${fmt(o.dew)}°</td><td>${o.precip1h != null ? o.precip1h.toFixed(2) : "—"}</td></tr>`).join("") || `<tr><td colspan="5">No reports within 3 hours of the event.</td></tr>`}
+          ${near.map((o) => `<tr${Math.abs(o.t - ev) < 1800e3 ? ' style="background:rgba(79,193,198,.07)"' : ""}><td>${hhmmZ(isoMin(o.t))}</td><td>${o.wdir != null ? `${String(Math.round(o.wdir)).padStart(3, "0")}° ` : ""}${fmt(o.wspd)}</td><td>${fmt(o.gust)}</td><td>${fmt(o.temp)}° / ${fmt(o.dew)}°</td><td>${o.precip1h != null ? o.precip1h.toFixed(2) : "—"}</td></tr>`).join("") || `<tr><td colspan="5">No reports within 3 hours of the event.</td></tr>`}
         </tbody></table></div>`;
     }).join("") + (state.obsNote ? `<p class="empty">${esc(state.obsNote)}</p>` : "") +
       `<p class="empty">Wind in mph, temperature in °F, rain in inches. The highlighted row is closest to the event time.</p>`;
@@ -1100,11 +1100,11 @@
     const max = Math.max(1, ...days.map((d) => Math.max(d.hailAt || 0, d.hailNear || 0, d.hail?.mag || 0)));
     const hi = Math.ceil(max * 2) / 2;
     const bw = (W - L0 - R0) / n, x = (i) => L0 + i * bw, y = (v) => T0 + (1 - v / hi) * (H - T0 - B0);
-    const mono = 'font-family="IBM Plex Mono, monospace" font-size="9" fill="rgba(255,255,255,.42)"';
+    const mono = 'font-family="Red Hat Mono, monospace" font-size="9" fill="rgba(255,255,255,.42)"';
     let svg = "";
     for (let v = 0; v <= hi; v += hi > 2 ? 1 : 0.5) svg += `<line x1="${L0}" x2="${W - R0}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${L0 - 4}" y="${y(v) + 3}" text-anchor="end" ${mono}>${v}"</text>`;
     days.forEach((d, i) => {
-      if (d.start === dol.claimed) svg += `<rect x="${x(i).toFixed(1)}" y="${T0}" width="${Math.max(1, bw).toFixed(1)}" height="${H - T0 - B0}" fill="rgba(74,209,255,.16)"/>`;
+      if (d.start === dol.claimed) svg += `<rect x="${x(i).toFixed(1)}" y="${T0}" width="${Math.max(1, bw).toFixed(1)}" height="${H - T0 - B0}" fill="rgba(79,193,198,.16)"/>`;
       if (d.hailNear > 0) svg += `<rect x="${(x(i) + bw * 0.1).toFixed(1)}" y="${y(d.hailNear).toFixed(1)}" width="${(bw * 0.8).toFixed(2)}" height="${(H - B0 - y(d.hailNear)).toFixed(1)}" fill="rgba(48,209,88,.28)"/>`;
       if (d.hailAt > 0) svg += `<rect x="${(x(i) + bw * 0.1).toFixed(1)}" y="${y(d.hailAt).toFixed(1)}" width="${(bw * 0.8).toFixed(2)}" height="${(H - B0 - y(d.hailAt)).toFixed(1)}" fill="#30d158"/>`;
       if (d.hail) svg += `<circle cx="${(x(i) + bw / 2).toFixed(1)}" cy="${y(d.hail.mag).toFixed(1)}" r="2.6" fill="#fff"/>`;
@@ -1153,7 +1153,7 @@
     html += `<div class="actions"><button type="button" data-action="csv-dol">Download CSV</button></div></div>`;
     const ranked = dol.days.filter(dolSignal).sort(dolCompare);
     html += ranked.length ? `<div class="pad" style="padding-top:0"><h5 class="sub">Days with hail or wind, strongest first</h5><table class="t"><thead><tr><th>Day</th><th>Radar hail</th><th>Reports ≤ 10 mi</th><th>Gust</th></tr></thead><tbody>
-      ${ranked.slice(0, 40).map((d) => `<tr class="go" data-dolday="${d.start}"${d.start === dol.claimed ? ' style="background:rgba(74,209,255,.08)"' : ""} title="Show this day"><td style="white-space:nowrap">${isoMin(d.start).slice(0, 10)}<small>${esc(away(d))}</small></td>
+      ${ranked.slice(0, 40).map((d) => `<tr class="go" data-dolday="${d.start}"${d.start === dol.claimed ? ' style="background:rgba(79,193,198,.08)"' : ""} title="Show this day"><td style="white-space:nowrap">${isoMin(d.start).slice(0, 10)}<small>${esc(away(d))}</small></td>
         <td>${d.hailAt === undefined ? "…" : d.hailAt == null ? "—" : d.hailAt > 0 ? inches(d.hailAt) : "0"}${d.hailNear > 0 && d.hailNear !== d.hailAt ? `<small>${inches(d.hailNear)} near</small>` : ""}</td>
         <td>${[d.hail ? `${d.hail.mag}" hail` : "", d.wind ? `${d.wind.mag} mph` : "", d.tor.length ? `tornado ${esc(d.tor[0].mag || "")}` : ""].filter(Boolean).join("<br>")}</td>
         <td>${d.gust ? Math.round(d.gust.g) : ""}</td></tr>`).join("")}</tbody></table></div>`
@@ -1280,7 +1280,7 @@
     html += `</div>`;
     for (const s of w.snow) {
       html += `<div class="pad" style="padding-top:0"><h5 class="sub">${esc(s.name)} · ${miles(s.km)} mi · daily</h5><table class="t"><thead><tr><th>Day</th>${s.rows.some((r) => r.hi != null) ? "<th>High / low</th>" : ""}<th>Precip</th><th>Snow</th><th>Depth</th></tr></thead><tbody>
-        ${s.rows.map((r) => `<tr${r.day === w.localDay ? ' style="background:rgba(74,209,255,.07)"' : ""}><td>${esc(r.day.slice(5))}</td>${s.rows.some((x) => x.hi != null) ? `<td>${r.hi ?? "—"}° / ${r.lo ?? "—"}°</td>` : ""}<td>${r.pcpn == null ? "—" : r.pcpn > 0 && r.pcpn < 0.01 ? "T" : r.pcpn.toFixed(2)}</td><td>${r.snow == null ? "—" : r.snow > 0 && r.snow < 0.1 ? "T" : r.snow.toFixed(1)}</td><td>${r.depth == null ? "—" : r.depth > 0 && r.depth < 1 ? "T" : Math.round(r.depth)}</td></tr>`).join("")}</tbody></table></div>`;
+        ${s.rows.map((r) => `<tr${r.day === w.localDay ? ' style="background:rgba(79,193,198,.07)"' : ""}><td>${esc(r.day.slice(5))}</td>${s.rows.some((x) => x.hi != null) ? `<td>${r.hi ?? "—"}° / ${r.lo ?? "—"}°</td>` : ""}<td>${r.pcpn == null ? "—" : r.pcpn > 0 && r.pcpn < 0.01 ? "T" : r.pcpn.toFixed(2)}</td><td>${r.snow == null ? "—" : r.snow > 0 && r.snow < 0.1 ? "T" : r.snow.toFixed(1)}</td><td>${r.depth == null ? "—" : r.depth > 0 && r.depth < 1 ? "T" : Math.round(r.depth)}</td></tr>`).join("")}</tbody></table></div>`;
     }
     if (!w.snow.length) html += `<p class="empty">No snowfall observers within about 30 miles reported for that week.</p>`;
     html += `<p class="empty">Hourly readings from NOAA NCEI's Integrated Surface Database (or the NWS for the last week), with precipitation type from the station's present-weather codes.
@@ -2027,13 +2027,13 @@
       // Title bar, color key and credits, drawn at canvas scale.
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       const W = canvas.width, H = canvas.height, u = Math.max(1, W / 900);
-      const mono = (px, w = "") => `${w}${px * u}px "IBM Plex Mono", ui-monospace, monospace`;
+      const mono = (px, w = "") => `${w}${px * u}px "Red Hat Mono", ui-monospace, monospace`;
       ctx.fillStyle = "rgba(7, 9, 20, 0.84)";
       ctx.fillRect(0, 0, W, 46 * u);
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       ctx.fillStyle = "#fff";
-      ctx.font = `600 ${17 * u}px Outfit, system-ui, sans-serif`;
+      ctx.font = `600 ${17 * u}px Red Hat Display, system-ui, sans-serif`;
       ctx.fillText(o.title.length > 48 ? o.title.slice(0, 47) + "…" : o.title, 14 * u, 17 * u);
       ctx.font = mono(12);
       ctx.fillStyle = "rgba(255,255,255,0.7)";

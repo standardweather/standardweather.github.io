@@ -1,27 +1,49 @@
-/* Standard Weather — shares the ForensicWeather look: dark indigo, glass panels, cyan → violet accent. */
+/* Standard Weather — "Spectrum": deep ink ground, Red Hat type, and the radar scale
+ * (blue → teal → yellow → red) as the brand's colours. Every page and tool loads this file. */
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap");
 :root {
-  --bg: #070914;
-  --bg-top: #161e48;
-  --accent: #4ad1ff;
-  --accent2: #8f6bff;
-  --gradient: linear-gradient(135deg, var(--accent), var(--accent2));
+  --ink: #0b1433;
+  --ink-2: #111b42;
+  --ink-3: #18245a;
+  --paper: #fbfaf7;
+  --blue: #3b4fd8;
+  --teal: #4fc1c6;
+  --yellow: #f7e463;
+  --red: #e8452c;
+  --green: #9fdc6a;
+  --sky: #dfe4ff;
+  /* Each tool's colour, for its word mark and its card. */
+  --c-forensic: #ff6b4f;
+  --c-now: var(--yellow);
+  --c-future: #8796ff;
+  --c-farm: var(--green);
+  --c-tropical: var(--teal);
+  --c-aviation: var(--sky);
+  --spectrum: linear-gradient(90deg, var(--blue), var(--teal), var(--yellow), var(--red));
+  --bg: #0b1433;
+  --bg-top: #111b42;
+  --accent: #4fc1c6;
+  --accent2: #3b4fd8;
+  --gradient: linear-gradient(135deg, var(--teal), var(--blue));
   --text: #ffffff;
-  --text2: rgba(255, 255, 255, 0.68);
-  --text3: rgba(255, 255, 255, 0.42);
-  --hairline: rgba(255, 255, 255, 0.10);
-  --glass: rgba(22, 26, 48, 0.55);
-  --glass-hi: rgba(32, 38, 68, 0.65);
-  --field: rgba(255, 255, 255, 0.06);
+  --text2: rgba(255, 255, 255, 0.74);
+  --text3: rgba(255, 255, 255, 0.5);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --glass: #111b42;
+  --glass-hi: #18245a;
+  --field: rgba(255, 255, 255, 0.07);
   --err: #ff9f43;
   --tornado: #ff453a;
   --hail: #30d158;
   --wind: #0a84ff;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --brand: "Outfit", var(--font);
-  --max: 52rem;
-  --max-wide: 58rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --radius: 24px;
+  --font: "Red Hat Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brand: "Red Hat Display", var(--font);
+  --mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
+  --max: 56rem;
+  --max-wide: 77.5rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 28px;
+  --ease: cubic-bezier(.2, .8, .1, 1);
   color-scheme: dark;
 }
 
@@ -30,7 +52,7 @@
 html { scroll-behavior: smooth; background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 body {
@@ -40,16 +62,17 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
-  /* Indigo → near-black with a soft light pool, like the app icon background. */
+  overflow-x: clip;
+  /* Flat ink, with one soft pool of radar colour behind the page header. */
   background:
-    radial-gradient(60vmax 45vmax at 50% 6%, rgba(18, 60, 120, 0.55), transparent 70%),
-    radial-gradient(50vmax 40vmax at 88% 70%, rgba(143, 107, 255, 0.10), transparent 70%),
-    linear-gradient(170deg, var(--bg-top) 0%, #0b0f26 40%, var(--bg) 100%);
-  background-attachment: fixed;
+    radial-gradient(48vmax 26vmax at 78% -4%, rgba(59, 79, 216, 0.55), transparent 70%),
+    radial-gradient(30vmax 18vmax at 92% 6%, rgba(79, 193, 198, 0.28), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
 }
 
 a {
@@ -57,26 +80,27 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
-a:hover { color: #8be3ff; }
+a:hover { color: #8fe0e3; }
+::selection { background: var(--yellow); color: var(--ink); }
 
 .shell {
   width: min(100% - (var(--gutter) * 2), var(--max));
   margin: 0 auto;
-  padding: 0 0 3.5rem;
+  padding: 0 0 4.5rem;
   flex: 1;
 }
 .shell--wide { width: min(100% - (var(--gutter) * 2), var(--max-wide)); }
 
-/* —— Site nav (frosted bar, like the app's brand bar) —— */
+/* —— Site nav: solid ink bar, spectrum hairline underneath —— */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(8, 10, 22, 0.55);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
-  border-bottom: 0.5px solid var(--hairline);
+  background: rgba(11, 20, 51, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
 }
+.site-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--spectrum); opacity: 0.9; }
 .site-nav__inner {
   width: min(100% - (var(--gutter) * 2), var(--max-wide));
   margin: 0 auto;
@@ -84,116 +108,133 @@ a:hover { color: #8be3ff; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.25rem;
-  padding: 0.7rem 0;
+  gap: 0.5rem 1.5rem;
+  padding: 0.85rem 0;
 }
 .site-nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   text-decoration: none;
   color: #fff;
   font-family: var(--brand);
-  font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: -0.005em;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 .site-nav__brand:hover { color: #fff; }
-.site-nav__brand img {
-  width: 2rem;
-  height: 2rem;
-  display: block;
-  filter: drop-shadow(0 0 6px rgba(74, 209, 255, 0.35));
+/* The mark: a disc of the radar scale. It replaces the seal image in the bar. */
+.site-nav__brand img { display: none; }
+.site-nav__brand::before {
+  content: "";
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--blue), var(--teal), var(--yellow), var(--red), var(--blue));
+  transition: transform 0.8s var(--ease);
 }
+.site-nav__brand:hover::before { transform: rotate(180deg); }
 .site-nav__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 0.15rem 1.35rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.9rem;
+  font-size: 0.93rem;
   font-weight: 500;
 }
 .site-nav__links a {
+  position: relative;
   display: block;
   text-decoration: none;
   color: var(--text2);
-  padding: 0.38rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  transition: background 0.15s, color 0.15s;
+  padding: 0.35rem 0;
+  transition: color 0.2s;
 }
-.site-nav__links a:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
-.site-nav__links a[aria-current="page"] {
-  color: #fff;
-  background: rgba(74, 209, 255, 0.14);
-  border-color: rgba(74, 209, 255, 0.35);
+.site-nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.05rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
 }
+.site-nav__links a:hover { color: #fff; }
+.site-nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.site-nav__links a[aria-current="page"] { color: #fff; }
+.site-nav__links a[aria-current="page"]::after { transform: scaleX(1); background: var(--yellow); }
 /* On a phone the links stay on one row that scrolls sideways instead of stacking three deep. */
 @media (max-width: 640px) {
-  .site-nav__links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + var(--gutter) * 2); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); font-size: 0.86rem; }
+  .site-nav__links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + var(--gutter) * 2); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); font-size: 0.88rem; gap: 1.1rem; }
   .site-nav__links::-webkit-scrollbar { display: none; }
-  .site-nav__links a { white-space: nowrap; padding: 0.32rem 0.75rem; }
+  .site-nav__links a { white-space: nowrap; }
 }
 
-/* —— Typography / layout —— */
+/* —— Page header: big left-set title, the tagline as a coloured kicker above it —— */
 .page-header {
-  text-align: center;
-  padding: clamp(2rem, 5vw, 3.25rem) 0 clamp(1.75rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.25rem, 5vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--hairline);
 }
-.page-header .logo {
-  display: block;
-  width: min(100%, 10.5rem);
-  height: auto;
-  margin: 0 auto 1.4rem;
-  filter: drop-shadow(0 0 24px rgba(74, 209, 255, 0.25));
-}
+.page-header .logo { display: none; }
 .page-header h1 {
-  margin: 0 0 0.5rem;
+  order: 2;
+  margin: 0;
   font-family: var(--brand);
-  font-size: clamp(2.1rem, 6vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  font-weight: 700;
+  font-size: clamp(2.75rem, 8vw, 5.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 900;
   color: #fff;
+  text-wrap: balance;
+  animation: sw-rise 0.9s var(--ease) both;
 }
+.page-header h1 span { color: var(--tool, var(--yellow)); }
 .tagline {
-  margin: 0 auto;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  width: fit-content;
+  order: 1;
+  margin: 0 0 1rem;
+  max-width: none;
+  font-family: var(--brand);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--yellow);
+  animation: sw-rise 0.9s var(--ease) both;
 }
+.page-header > p:not(.tagline) { order: 3; margin-top: 1.25rem; }
+@keyframes sw-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-section { margin-bottom: clamp(2.25rem, 5vw, 3.25rem); }
+section { margin-bottom: clamp(3rem, 7vw, 4.75rem); }
 
 h2 {
-  margin: 0 0 1rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--text3);
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--brand);
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  color: #fff;
+  text-wrap: balance;
 }
-h2::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
 
 h3 {
   margin: 0 0 0.55rem;
   font-family: var(--brand);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: #fff;
-  line-height: 1.25;
+  line-height: 1.15;
 }
 
 p {
@@ -202,16 +243,13 @@ p {
   color: var(--text2);
 }
 
-.lede { font-size: 1.12rem; max-width: 40rem; color: var(--text); }
+.lede { font-size: 1.2rem; max-width: 40rem; color: var(--text); }
 
-/* Glass surfaces */
+/* Surfaces: solid ink panels with large radii, no glass. */
 .service, .steps li, .panel, .handoff, #contact-form {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+  background: var(--ink-2);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.35);
 }
 
 .services { display: grid; gap: 1rem; }
@@ -220,36 +258,44 @@ p {
 }
 
 .service {
-  padding: 1.35rem 1.3rem 1.4rem;
+  padding: 1.6rem 1.5rem 1.6rem;
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.3s, transform 0.4s var(--ease);
 }
-.service:hover { background: var(--glass-hi); border-color: rgba(74, 209, 255, 0.25); transform: translateY(-2px); }
+.service:hover { background: var(--ink-3); transform: translateY(-4px); }
 .service p { margin: 0; flex: 1; font-size: 0.98rem; }
 
 .soft-link { margin-top: 1rem; font-size: 0.95rem; }
 
-/* —— Tool cards (home page, ForensicWeather): the tool's name and what it has; the whole card is the link —— */
-.tools { display: grid; gap: 0.8rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+/* —— Tool cards: each tool wears its own colour from the radar scale; the whole card is the link —— */
+.tools { display: grid; gap: 1rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
 @media (min-width: 560px) { .tools { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 860px) { .tools { grid-template-columns: repeat(3, 1fr); } }
 .tools a {
-  display: flex; flex-direction: column; gap: 0.3rem; height: 100%; box-sizing: border-box; padding: 1rem 1.1rem 1.05rem;
-  text-decoration: none; color: var(--text2); background: var(--glass); border: 1px solid var(--hairline); border-radius: 16px;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  --c: var(--ink-3); --fg: #fff;
+  display: flex; flex-direction: column; gap: 0.5rem; height: 100%; min-height: 11rem; box-sizing: border-box; padding: 1.4rem 1.4rem 1.3rem;
+  text-decoration: none; color: var(--fg); background: var(--c); border-radius: 24px;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
-.tools a:hover { background: var(--glass-hi); border-color: rgba(74, 209, 255, 0.3); transform: translateY(-2px); color: var(--text2); }
-.tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tools b { font: 600 1.08rem/1.25 var(--brand); color: #fff; }
-.tools b::after { content: " →"; color: var(--accent); }
-.tools small { font-size: 0.86rem; line-height: 1.45; color: var(--text2); }
+.tools a[href*="Forensic"] { --c: var(--red); }
+.tools a[href*="NowWeather"] { --c: var(--yellow); --fg: var(--ink); }
+.tools a[href*="FutureWeather"] { --c: var(--blue); }
+.tools a[href*="FarmWeather"] { --c: var(--green); --fg: var(--ink); }
+.tools a[href*="Tropical"] { --c: var(--teal); --fg: var(--ink); }
+.tools a[href*="Aviation"] { --c: var(--sky); --fg: var(--ink); }
+.tools a:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.6); color: var(--fg); }
+.tools a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.tools b { font: 800 1.45rem/1.05 var(--brand); letter-spacing: -0.03em; color: inherit; }
+.tools b::after { content: " →"; display: inline-block; transition: transform 0.35s var(--ease); }
+.tools a:hover b::after { transform: translateX(4px); }
+.tools small { margin-top: auto; font-size: 0.9rem; line-height: 1.45; color: inherit; opacity: 0.82; }
 .soft-link a { font-weight: 600; }
 
 /* —— Forms —— */
 form { display: grid; gap: 1rem; max-width: 34rem; }
-#contact-form { padding: 1.35rem; }
+#contact-form { padding: 1.6rem; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .field { display: grid; gap: 0.4rem; }
 .field-row { display: grid; gap: 0.85rem; }
@@ -257,11 +303,9 @@ form { display: grid; gap: 1rem; max-width: 34rem; }
   .field-row { grid-template-columns: 1.2fr 1fr; }
 }
 label {
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text3);
+  color: var(--text2);
 }
 input, textarea, select {
   width: 100%;
@@ -270,7 +314,7 @@ input, textarea, select {
   color: var(--text);
   background: var(--field);
   border: 1px solid var(--hairline);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 0.8rem 0.95rem;
   appearance: none;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -279,45 +323,45 @@ input::placeholder, textarea::placeholder { color: var(--text3); }
 textarea { resize: vertical; min-height: 8rem; }
 input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: rgba(74, 209, 255, 0.6);
-  box-shadow: 0 0 0 3px rgba(74, 209, 255, 0.18);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(79, 193, 198, 0.25);
 }
 input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
 
-/* Primary call-to-action: gradient capsule. */
+/* Primary call-to-action: a yellow capsule with ink type. */
 button, .btn {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 50px;
-  padding: 0 1.6rem;
+  padding: 0 1.5rem;
   border: 0;
   border-radius: 999px;
-  background: var(--gradient);
-  color: rgba(0, 0, 0, 0.9);
-  font-family: inherit;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--brand);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.005em;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 6px 22px rgba(74, 209, 255, 0.35);
-  transition: transform 0.2s cubic-bezier(.3, 1.6, .5, 1), filter 0.15s;
+  transition: transform 0.3s var(--ease), background 0.2s, color 0.2s;
 }
-button:hover, .btn:hover { filter: brightness(1.06); color: rgba(0, 0, 0, 0.9); }
+button:hover, .btn:hover { color: var(--ink); background: #fff0a0; transform: translateY(-2px); }
 button:active, .btn:active { transform: scale(0.97); }
-button:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.4); box-shadow: none; cursor: default; }
+button:focus-visible, .btn:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.4); cursor: default; transform: none; }
 .btn--secondary {
-  background: rgba(255, 255, 255, 0.07);
+  background: transparent;
   color: #fff;
-  border: 1px solid var(--hairline);
-  box-shadow: none;
-  min-height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  min-height: 42px;
   font-size: 0.92rem;
-  padding: 0 1rem;
+  padding: 0 1.05rem;
 }
-.btn--secondary:hover { background: rgba(74, 209, 255, 0.16); color: #fff; }
+.btn--secondary:hover { background: #fff; color: var(--ink); }
 .btn--block { width: 100%; justify-self: stretch; min-height: 54px; font-size: 1.05rem; }
 
 /* —— About —— */
@@ -341,31 +385,32 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
 @media (min-width: 760px) {
   .steps { grid-template-columns: repeat(3, 1fr); }
 }
-.steps li { padding: 1.2rem 1.25rem 1.3rem; counter-increment: step; }
+.steps li { padding: 1.5rem 1.4rem 1.5rem; counter-increment: step; }
 .steps li strong {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  display: block;
   margin-bottom: 0.5rem;
   font-family: var(--brand);
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: #fff;
 }
 .steps li strong::before {
   content: counter(step);
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--gradient);
-  color: rgba(0, 0, 0, 0.85);
-  font-family: var(--font);
-  font-size: 0.8rem;
-  font-weight: 700;
+  display: block;
+  margin-bottom: 1.4rem;
+  font: 900 2.6rem/0.9 var(--brand);
+  letter-spacing: -0.04em;
+  color: var(--yellow);
 }
+.steps li:nth-child(2) strong::before { color: var(--teal); }
+.steps li:nth-child(3) strong::before { color: var(--red); }
 .steps li p { margin: 0; max-width: none; font-size: 0.97rem; }
+
+/* —— Scroll reveal (js adds .in; without js everything shows) —— */
+.js .rv { opacity: 0; transform: translateY(36px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; } }
 
 /* —— PastWeather —— */
 .pw-brand { text-align: center; padding: clamp(1.75rem, 4vw, 2.5rem) 0 0.25rem; }
@@ -375,7 +420,7 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
   height: 88px;
   margin: 0 auto 1rem;
   border-radius: 22.5%;
-  box-shadow: 0 0 0 0.5px var(--hairline), 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 60px rgba(74, 209, 255, 0.18);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 14px 40px rgba(0, 0, 0, 0.5);
 }
 .pw-brand .name {
   margin: 0 auto;
@@ -399,12 +444,9 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
   padding: 1.25rem;
   display: grid;
   gap: 1rem;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+  background: var(--ink-2);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.35);
 }
 .pw-error { color: var(--err); font-size: 0.95rem; margin: 0; max-width: none; }
 .pw-footnote {
@@ -430,9 +472,7 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
   padding: 0.55rem 1rem;
   border: 1px solid var(--hairline);
   border-radius: 999px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  background: var(--ink-2);
 }
 .meta-chip.sub { font-size: 0.82rem; font-weight: 500; color: var(--accent); }
 
@@ -440,16 +480,14 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
 .panel > h2,
 .panel__title {
   margin: 0;
-  padding: 0.9rem 1rem 0.65rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text3);
-  font-weight: 600;
+  padding: 1rem 1.1rem 0.7rem;
+  font: 800 1.05rem/1.2 var(--brand);
+  letter-spacing: -0.015em;
+  color: #fff;
 }
 .panel > h2::after, .panel__title::after { display: none; }
 
-#radar-map { height: 280px; width: 100%; background: #0d1020; }
+#radar-map { height: 280px; width: 100%; background: #0e1838; }
 @media (min-width: 720px) {
   #radar-map { height: 360px; }
 }
@@ -462,7 +500,7 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
   padding: 1.25rem;
   text-align: center;
   color: var(--text2);
-  background: #0d1020;
+  background: #0e1838;
   font-size: 0.95rem;
   font-weight: 500;
 }
@@ -479,7 +517,7 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text2);
-  background: rgba(8, 10, 22, 0.7);
+  background: rgba(11, 20, 51, 0.8);
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   pointer-events: none;
@@ -492,7 +530,7 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
     radial-gradient(circle at 35% 45%, rgba(40, 175, 95, 0.55), transparent 42%),
     radial-gradient(circle at 58% 52%, rgba(250, 205, 30, 0.4), transparent 35%),
     radial-gradient(circle at 48% 40%, rgba(225, 35, 30, 0.45), transparent 28%),
-    linear-gradient(180deg, #1a2140 0%, #0d1020 100%);
+    linear-gradient(180deg, #18245a 0%, #0b1433 100%);
   position: relative;
 }
 @media (min-width: 720px) {
@@ -508,7 +546,7 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
   border: 2.5px solid #fff;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 6px rgba(74, 209, 255, 0.2);
+  box-shadow: 0 0 0 6px rgba(79, 193, 198, 0.25);
 }
 
 .reports { margin: 0; padding: 0 0 4px; list-style: none; }
@@ -561,30 +599,35 @@ button:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 2
 
 .status-bar { font-size: 0.85rem; color: var(--accent); min-height: 1.25rem; margin: 0; text-align: center; max-width: none; }
 
-/* —— Leaflet in dark glass —— */
-.leaflet-container { font: inherit; background: #0d1020; }
+/* —— Leaflet on ink —— */
+.leaflet-container { font: inherit; font-size: 0.8rem; background: #0e1838; }
+.leaflet-control-attribution { font-size: 0.68rem !important; }
 .leaflet-bar { border: 1px solid var(--hairline) !important; border-radius: 12px !important; overflow: hidden; box-shadow: none !important; }
 .leaflet-bar a, .leaflet-bar a:hover {
-  background: rgba(22, 26, 48, 0.8) !important;
+  background: rgba(17, 27, 66, 0.92) !important;
   color: #fff !important;
   border-bottom-color: var(--hairline) !important;
 }
-.leaflet-control-attribution { background: rgba(8, 10, 22, 0.6) !important; color: var(--text3) !important; }
+.leaflet-bar a:hover { background: var(--ink-3) !important; }
+.leaflet-control-attribution { background: rgba(11, 20, 51, 0.7) !important; color: var(--text3) !important; }
 .leaflet-control-attribution a { color: var(--text2) !important; }
-.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: rgba(22, 26, 48, 0.92); color: #fff; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: rgba(17, 27, 66, 0.97); color: #fff; }
 .leaflet-popup-content-wrapper { border: 1px solid var(--hairline); border-radius: 16px; }
 
-/* —— Footer —— */
+/* —— Footer: ink, spectrum rule on top —— */
 .site-footer {
+  position: relative;
   margin-top: auto;
-  border-top: 0.5px solid var(--hairline);
-  padding: 1.25rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom));
+  padding: 2.25rem var(--gutter) calc(2.25rem + env(safe-area-inset-bottom));
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--text3);
-  background: rgba(8, 10, 22, 0.35);
+  background: #08102a;
 }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--spectrum); }
 .site-footer p { margin: 0 auto; max-width: none; color: inherit; }
+.site-footer a { color: var(--text2); text-decoration: none; }
+.site-footer a:hover { color: var(--yellow); }
 
 /* PastWeather responsive */
 .pw-helper { max-width: min(42rem, 100%); }

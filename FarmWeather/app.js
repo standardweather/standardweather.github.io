@@ -755,7 +755,7 @@
     const hi = Math.max(1, ...vals) * 1.05;
     const step = k === "p" ? (hi > 20 ? 10 : hi > 8 ? 4 : 1) : [100, 200, 500, 1000].find((s) => hi / s <= 6) || 1000;
     const x = (i) => L0 + (i / (n - 1)) * (W - L0 - R0), y = (v) => T0 + (1 - v / hi) * (H - T0 - B0);
-    const mono = 'font-family="IBM Plex Mono, monospace" font-size="9" fill="rgba(255,255,255,.42)"';
+    const mono = 'font-family="Red Hat Mono, monospace" font-size="9" fill="rgba(255,255,255,.42)"';
     let svg = "";
     for (let v = 0; v <= hi; v += step) svg += `<line x1="${L0}" x2="${W - R0}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${L0 - 4}" y="${y(v) + 3}" text-anchor="end" ${mono}>${v.toLocaleString()}${k === "p" ? '"' : ""}</text>`;
     // Month ticks.
