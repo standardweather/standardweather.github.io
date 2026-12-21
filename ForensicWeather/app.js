@@ -574,7 +574,7 @@
       <a class="cta" href="#contact" data-action="request">Request a certified report</a>
       <button type="button" data-action="print">Print summary</button>
       <a href="/case.html?${new URLSearchParams({ loc: $("location").value.trim() || `${q.lat.toFixed(4)},${q.lon.toFixed(4)}`, date: q.isoUtc.slice(0, 10), time: q.isoUtc.slice(11, 16).replace(":", "") })}">Build a case file</a>
-      <a href="/NowWeather/?loc=${q.lat.toFixed(4)},${q.lon.toFixed(4)}">Weather here now</a>
+      <a href="/?loc=${q.lat.toFixed(4)},${q.lon.toFixed(4)}#now">Weather here now</a>
       <a href="/FutureWeather/?loc=${q.lat.toFixed(3)},${q.lon.toFixed(3)}">Forecast here</a>
     </div>`;
     return html + `</div>`;

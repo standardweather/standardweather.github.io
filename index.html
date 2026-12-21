@@ -38,16 +38,16 @@
     .live { display: grid; gap: 0.8rem; margin: 0; }
     @media (min-width: 560px) { .live { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 860px) { .live { grid-template-columns: repeat(3, 1fr); } }
-    .live > a, .place {
+    .live > a, .live > div {
       display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem 0.9rem; border-radius: 20px;
       background: var(--glass); border: 1px solid var(--hairline); color: var(--text2); text-decoration: none; font-size: 0.9rem; line-height: 1.45;
       transition: background 0.15s, border-color 0.15s, transform 0.2s;
     }
     .live > a:hover { background: var(--glass-hi); border-color: rgba(74, 209, 255, 0.3); transform: translateY(-2px); color: var(--text2); }
-    .live > a > b, .place__head b { font: 600 0.72rem/1.3 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .live > a > b, .live > div > b, .place__head b { font: 600 0.72rem/1.3 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
     .live p { margin: 0; max-width: none; }
     .live .live__big { font: 600 1.15rem/1.3 var(--brand); color: #fff; }
-    .live > a.loading p { color: var(--text3); }
+    .live > .loading p { color: var(--text3); }
     .live__list { list-style: none; margin: 0.1rem 0 0; padding: 0; }
     .live__list li { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.22rem 0; border-top: 1px solid var(--hairline); }
     .live__list li b { color: #fff; font-weight: 600; }
@@ -68,6 +68,19 @@
     @media (min-width: 560px) { .place form { grid-template-columns: 1fr auto auto; align-items: center; } }
     .place form button { min-height: 46px; }
     .place__msg { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--err); max-width: none; }
+    .place__hint { grid-column: 1 / -1; margin: 0; color: var(--text2); font-size: 0.9rem; max-width: none; }
+    .obs { display: grid; gap: 0.9rem; align-items: center; }
+    @media (min-width: 640px) { .obs { grid-template-columns: auto 1fr; gap: 1.6rem; } }
+    .obs__main { display: flex; flex-direction: column; gap: 0.15rem; }
+    .obs__temp { font: 600 3rem/1 var(--brand); color: #fff; letter-spacing: -0.02em; }
+    .obs__sky { font: 600 1.05rem/1.3 var(--brand); color: #fff; }
+    .obs__feels { font-size: 0.85rem; color: var(--text2); }
+    .obs__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem 1rem; margin: 0; }
+    @media (min-width: 640px) { .obs__grid { grid-template-columns: repeat(3, 1fr); } }
+    .obs__grid div { display: flex; flex-direction: column; gap: 0.05rem; }
+    .obs__grid dt { color: var(--text3); font-size: 0.75rem; }
+    .obs__grid dd { margin: 0; color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .obs__src { margin: 0; font-size: 0.76rem; color: var(--text3); max-width: none; }
     .place__periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
     .place__periods div { display: flex; flex-direction: column; gap: 0.1rem; }
     .place__periods small { color: var(--text3); font-size: 0.75rem; }
@@ -94,9 +107,7 @@
       </a>
       <ul class="site-nav__links">
         <li><a href="/ForensicWeather/">ForensicWeather</a></li>
-        <li><a href="/NowWeather/">NowWeather</a></li>
         <li><a href="/FutureWeather/">FutureWeather</a></li>
-        <li><a href="/FarmWeather/">FarmWeather</a></li>
         <li><a href="/TropicalWeather/">TropicalWeather</a></li>
         <li><a href="/AviationWeather/">AviationWeather</a></li>
         <li><a href="/about.html">About</a></li>
@@ -120,19 +131,20 @@
       <section id="now" aria-labelledby="now-h">
         <h2 id="now-h">Right now</h2>
         <div class="live">
-          <a href="/TropicalWeather/" id="tile-tropics" class="loading" aria-live="polite"><b>Tropics</b><p>Loading…</p></a>
-          <a href="/NowWeather/" id="tile-lightning" class="loading" aria-live="polite"><b>Storms now</b><p>Loading…</p></a>
-          <a href="/FutureWeather/" id="tile-models" class="loading" aria-live="polite"><b>Model runs</b><p>Loading…</p></a>
           <div class="place" id="place">
-            <div class="place__head"><b>Your place</b></div>
+            <div class="place__head"><b>Current conditions</b></div>
             <form id="place-form">
+              <p class="place__hint">Pick a place to see the latest observation, NWS alerts and the forecast there.</p>
               <input id="place-q" placeholder="City, ST · street address · lat, lon" aria-label="Your place" autocomplete="off" />
-              <button>Save place</button>
+              <button>Show conditions</button>
               <button type="button" class="btn--secondary" id="place-here">Use my location</button>
               <p class="place__msg" id="place-msg" aria-live="polite"></p>
             </form>
             <div id="place-body" hidden></div>
           </div>
+          <a href="/TropicalWeather/" id="tile-tropics" class="loading" aria-live="polite"><b>Tropics</b><p>Loading…</p></a>
+          <div id="tile-lightning" class="loading" aria-live="polite"><b>Storms now</b><p>Loading…</p></div>
+          <a href="/FutureWeather/" id="tile-models" class="loading" aria-live="polite"><b>Model runs</b><p>Loading…</p></a>
         </div>
         <p class="live-status" id="live-status" aria-live="polite"></p>
       </section>
@@ -141,9 +153,7 @@
         <h2 id="tools-h">Free weather tools</h2>
         <ul class="tools">
           <li><a href="/ForensicWeather/"><b>ForensicWeather</b><small>Archived radar, hail and rotation swaths, storm reports, warnings, lightning, case files, property profiles and certified reports.</small></a></li>
-          <li><a href="/NowWeather/"><b>NowWeather</b><small>Live radar, watches and warnings, SPC outlooks, storm reports and local forecasts.</small></a></li>
           <li><a href="/FutureWeather/"><b>FutureWeather</b><small>Model forecast maps, point forecasts, forecast confidence and work windows.</small></a></li>
-          <li><a href="/FarmWeather/"><b>FarmWeather</b><small>Spray conditions, field work windows, growing degree days, frost dates, rainfall and drought for your fields.</small></a></li>
           <li><a href="/TropicalWeather/"><b>TropicalWeather</b><small>Active storms, forecast cones, model tracks, recon and past storms back to 1851.</small></a></li>
           <li><a href="/AviationWeather/"><b>AviationWeather</b><small>Flight categories, METARs, TAFs, SIGMETs, G-AIRMETs, PIREPs and winds aloft.</small></a></li>
         </ul>
@@ -157,7 +167,7 @@
     <p style="margin-top: 0.4rem;"><a href="/status.html">Status</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
   </footer>
   <script src="js/geocode.js"></script>
-  <script src="js/feeds.js?v=1"></script>
-  <script src="js/home.js?v=1"></script>
+  <script src="js/feeds.js?v=2"></script>
+  <script src="js/home.js?v=2"></script>
 </body>
 </html>

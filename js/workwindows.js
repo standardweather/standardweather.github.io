@@ -1,4 +1,4 @@
-/* Standard Weather — work windows from the NWS forecast grid (shared by FutureWeather and FarmWeather).
+/* Standard Weather — work windows from the NWS forecast grid (used by FutureWeather).
  *
  *   gridSeries     hourly series from an NWS forecast grid property (api.weather.gov …/gridpoints/…)
  *   loadGrid       the grid properties the pages use, in °F, mph, inches and percent

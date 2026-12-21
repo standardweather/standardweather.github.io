@@ -1,4 +1,4 @@
-/* Standard Weather — place search (shared by FutureWeather and FarmWeather).
+/* Standard Weather — place search (shared by FutureWeather and the home page).
  *
  *   Census TIGERweb   cities, towns and townships (CORS-enabled ArcGIS)
  *   USGS GNIS         other named places (The National Map, CORS-enabled ArcGIS)

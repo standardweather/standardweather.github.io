@@ -288,7 +288,7 @@
       card("Tropical storms and hurricanes", state.tropical ? (state.tropical.error ? `<p class="small">The hurricane record didn't load.</p>` : tropicalHtml(state.tropical)) : loading,
         `<a href="/TropicalWeather/?loc=${ll}">Storm by storm in TropicalWeather</a>`),
       card("Flood zone and elevation", floodHtml(state.flood, state.ground), ""),
-      card("Right now", state.now ? nowHtml(state.now) : loading, `<a href="/NowWeather/?loc=${ll}">Watch this place in NowWeather</a>`),
+      card("Right now", state.now ? nowHtml(state.now) : loading, `<a href="/?loc=${ll}#now">Current conditions on the home page</a>`),
       card("The week ahead", state.now ? weekHtml(state.now) : loading, `<a href="/FutureWeather/?loc=${ll}&amp;view=windows">Find work windows in FutureWeather</a>`),
       card("Need it certified?", `<p>This profile is a quick public look. For an insurance claim, a purchase, a lawsuit or a project, Standard Weather can certify the record for this property and a specific date.</p>`,
         `<a href="/ForensicWeather/?${new URLSearchParams({ request: "report", place: p.label, lat: p.lat.toFixed(4), lon: p.lon.toFixed(4), when: "", link: location.href })}#contact">Request a certified report</a>`),
