@@ -1,4 +1,4 @@
-/* Standard Weather tool console — shared by PastWeather, NowWeather, FutureWeather, TropicalWeather and AviationWeather.
+/* Standard Weather tool console — shared by PastWeather, FutureWeather, TropicalWeather and AviationWeather.
  * Load after /css/site.css. Layout: a sidebar of lists and controls beside a full-height map.
  * Pages add only their own pieces in a small <style> block. */
 :root {

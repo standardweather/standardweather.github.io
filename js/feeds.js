@@ -26,7 +26,7 @@
 
   const FEEDS = [
     {
-      id: "lightning", name: "NowWeather lightning", page: "/NowWeather/", url: "/NowWeather/data/glm.json", every: 5,
+      id: "lightning", name: "GOES lightning", page: "/#now", url: "/NowWeather/data/glm.json", every: 5,
       read: (d) => ({ updated: Date.parse(d.generated), detail: `${(d.flashes || 0).toLocaleString()} flashes in the last ${d.windowMinutes || 15} min${d.errors?.length ? ` · ${d.errors.length} GOES files failed` : ""}` }),
     },
     {
@@ -49,10 +49,6 @@
     {
       id: "tfr", name: "AviationWeather TFRs", page: "/AviationWeather/", url: "/AviationWeather/data/tfr.json", every: 30,
       read: (d) => ({ updated: Date.parse(d.generated), detail: `${d.features?.length || 0} TFR shapes` }),
-    },
-    {
-      id: "drought", name: "FarmWeather Drought Monitor", page: "/FarmWeather/", url: "/FarmWeather/data/drought.json", every: 7 * 24 * 60,
-      read: (d) => ({ updated: newest(`${d.valid}T12:00:00Z`), detail: `Map valid ${d.valid}` }),
     },
     {
       id: "history", name: "ForensicWeather storm history", page: "/ForensicWeather/", url: "/PastWeather/data/history/index.json", every: 7 * 24 * 60,

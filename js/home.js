@@ -1,10 +1,12 @@
 /* Standard Weather home page: live tiles and "Your place".
  *
  *   Tropics     TropicalWeather's data/tropical.json (active storms, else the highest 7-day outlook chance)
- *   Lightning   NowWeather's data/glm.json, and tornado and severe thunderstorm warnings from the NWS API
+ *   Lightning   GOES lightning from the nowweather repo's data/glm.json (served at /NowWeather/data/), and tornado and severe thunderstorm warnings from the NWS API
  *   Models      FutureWeather's data.json (newest cycle of each model)
- *   Your place  the place saved in this browser (localStorage "sw-place", shared with ForensicWeather,
- *               NowWeather, FutureWeather, FarmWeather and the property profile): NWS forecast and alerts there
+ *   Current conditions
+ *               the place saved in this browser (localStorage "sw-place", shared with ForensicWeather,
+ *               FutureWeather and the property profile), or a ?loc=lat,lon link for this visit only: the latest
+ *               observation at the nearest NWS station, NWS alerts and the next three forecast periods.
  */
 (function () {
   "use strict";
@@ -81,9 +83,40 @@
 
   function placeLinks(p) {
     const ll = `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`;
-    return [["NowWeather", `/NowWeather/?loc=${ll}`], ["FutureWeather", `/FutureWeather/?loc=${ll}`], ["FarmWeather", "/FarmWeather/"],
-      ["Property profile", `/profile.html?loc=${encodeURIComponent(p.label || ll)}`], ["ForensicWeather", "/ForensicWeather/"]]
+    return [["FutureWeather", `/FutureWeather/?loc=${ll}`], ["Property profile", `/profile.html?loc=${encodeURIComponent(p.label || ll)}`], ["ForensicWeather", "/ForensicWeather/"]]
       .map(([name, href]) => `<a href="${href}">${name}</a>`).join("");
+  }
+
+  // —— Current conditions: the latest observation at the nearest NWS station that has one ——
+  const toF = (c) => (c == null ? null : c * 9 / 5 + 32);
+  const mph = (kmh) => (kmh == null ? null : kmh * 0.621371);
+  const val = (q) => (q && q.value != null ? q.value : null);
+  const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+  const compass = (deg) => COMPASS[Math.round(deg / 22.5) % 16];
+
+  async function latestObs(stationsUrl, geo) {
+    const st = await fetch(stationsUrl, geo).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    for (const s of (st?.features || []).slice(0, 4)) {
+      const o = await fetch(`${s.id}/observations/latest`, geo).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const p = o?.properties;
+      // Skip a station whose newest report is missing the temperature or is more than 3 hours old.
+      if (p && val(p.temperature) != null && Date.now() - Date.parse(p.timestamp) < 3 * 3600e3) return { ...p, stationName: s.properties.name, stationId: s.properties.stationIdentifier };
+    }
+    return null;
+  }
+
+  function obsHtml(o) {
+    if (!o) return `<p class="place__none">No nearby NWS station has reported in the last 3 hours.</p>`;
+    const t = toF(val(o.temperature)), feels = toF(val(o.heatIndex) ?? val(o.windChill)), dew = toF(val(o.dewpoint));
+    const ws = mph(val(o.windSpeed)), wg = mph(val(o.windGust)), wd = val(o.windDirection);
+    const pa = val(o.barometricPressure) ?? val(o.seaLevelPressure), vis = val(o.visibility), rh = val(o.relativeHumidity);
+    const wind = ws == null ? "—" : ws < 1 ? "Calm" : `${wd != null ? compass(wd) + " " : ""}${Math.round(ws)} mph${wg ? `, gusts ${Math.round(wg)}` : ""}`;
+    const rows = [["Wind", wind], ["Humidity", rh != null ? `${Math.round(rh)}%` : "—"], ["Dew point", dew != null ? `${Math.round(dew)}°F` : "—"],
+      ["Pressure", pa != null ? `${(pa / 3386.39).toFixed(2)} inHg` : "—"], ["Visibility", vis != null ? `${Math.min(10, vis / 1609.34).toFixed(vis < 16093 ? 1 : 0)} mi` : "—"],
+      ["Observed", new Date(o.timestamp).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })]];
+    return `<div class="obs"><div class="obs__main"><span class="obs__temp">${Math.round(t)}°F</span><span class="obs__sky">${esc(o.textDescription || "")}</span>${feels != null && Math.round(feels) !== Math.round(t) ? `<span class="obs__feels">Feels like ${Math.round(feels)}°F</span>` : ""}</div>
+      <dl class="obs__grid">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+      <p class="obs__src">${esc(o.stationName)} (${esc(o.stationId)}), National Weather Service</p>`;
   }
 
   let placeReq = 0;
@@ -92,7 +125,7 @@
     $("place-form").hidden = true;
     $("place-body").hidden = false;
     $("place-body").innerHTML = `<div class="place__head"><span class="place__name">${esc(p.label || `${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}`)}</span><button type="button" class="linkish" id="place-change">Change</button></div>
-      <div id="place-wx" class="place__wx"><p>Loading the forecast…</p></div><div class="place__links">${placeLinks(p)}</div>`;
+      <div id="place-obs"><p class="place__none">Loading the latest observation…</p></div><div id="place-wx" class="place__wx"><p>Loading the forecast…</p></div><div class="place__links">${placeLinks(p)}</div>`;
     const geo = { headers: { Accept: "application/geo+json" } };
     const pt = `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`;
     try {
@@ -100,6 +133,7 @@
         fetch(`${NWS}/points/${pt}`, geo).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status === 404 ? "outside" : r.status)))),
         fetch(`${NWS}/alerts/active?status=actual&point=${pt}`, geo).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
+      latestObs(point.properties.observationStations, geo).then((o) => { if (req === placeReq) $("place-obs").innerHTML = obsHtml(o); });
       const fc = await fetch(point.properties.forecast, geo).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (req !== placeReq) return;
       const periods = fc?.properties?.periods || [];
@@ -108,6 +142,7 @@
         ${periods.length ? `<div class="place__periods">${periods.slice(0, 3).map((x) => `<div><small>${esc(x.name)}</small><b>${x.temperature}°${esc(x.temperatureUnit)}</b><span>${esc(x.shortForecast)}</span></div>`).join("")}</div>` : "<p>No NWS forecast for this spot right now.</p>"}`;
     } catch (e) {
       if (req !== placeReq) return;
+      $("place-obs").innerHTML = "";
       $("place-wx").innerHTML = `<p>${e.message === "outside" ? "The National Weather Service has no forecast for this spot. NWS forecasts cover the U.S. and its territories." : "The NWS forecast didn't load. Try again in a minute."}</p>`;
     }
   }
@@ -144,7 +179,11 @@
         { timeout: 15000, maximumAge: 600000 });
     });
     $("place").addEventListener("click", (e) => { if (e.target.id === "place-change") editPlace(); });
-    const p = savedPlace();
+    // A ?loc=lat,lon link (from ForensicWeather, the property profile or an old NowWeather link) shows that spot for
+    // this visit without replacing the saved place.
+    const m = (new URLSearchParams(location.search).get("loc") || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+    const linked = m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180 ? { label: `${(+m[1]).toFixed(3)}, ${(+m[2]).toFixed(3)}`, lat: +m[1], lon: +m[2] } : null;
+    const p = linked || savedPlace();
     if (p) showPlace(p);
   }
 

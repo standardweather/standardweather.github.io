@@ -36,18 +36,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://standardweather.net/FarmWeather/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://standardweather.net/TropicalWeather/</loc>
     <changefreq>hourly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://standardweather.net/NowWeather/</loc>
-    <changefreq>always</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
